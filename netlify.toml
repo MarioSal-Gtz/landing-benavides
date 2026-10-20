@@ -1,0 +1,7 @@
+# Sitio estático (se publica la raíz) + funciones serverless
+[build]
+  publish = "."
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
