@@ -284,7 +284,10 @@
 
   /* Cal.com embed */
   .cal-wrap{position:relative}
-  .cal-embed{width:100%; min-height:600px; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; background:var(--surface)}
+  .cal-embed{width:100%; min-height:640px; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
+  .book-feats{display:flex; flex-wrap:wrap; justify-content:center; gap:12px 26px; margin:0 auto 26px; max-width:720px}
+  .book-feats span{display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:.92rem; font-weight:600}
+  .book-feats svg{width:18px; height:18px; color:var(--fg); flex:none}
   .cal-fallback{text-align:center; margin-top:14px; color:var(--muted); font-size:.9rem}
   .cal-fallback a{color:var(--fg); text-decoration:underline; text-underline-offset:2px}
   #agendar .side-contact{max-width:620px; margin:30px auto 0}
@@ -587,6 +590,11 @@
       <h2>Reserva tu cita en segundos</h2>
       <p class="lede">Elige el día y la hora disponibles. Tu cita se confirma al instante y llega directo a la agenda del doctor.</p>
     </div>
+    <div class="book-feats reveal">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Confirmación inmediata</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Sin llamadas ni esperas</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Recordatorio por correo</span>
+    </div>
     <div class="cal-wrap reveal">
       <div id="my-cal-inline" class="cal-embed"></div>
       <p class="cal-fallback">¿No ves el calendario? <a href="https://cal.com/mario-salcido-uou2w0/cita" target="_blank" rel="noopener">Ábrelo en una pestaña nueva →</a></p>
@@ -746,8 +754,11 @@
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
   Cal("init", {origin:"https://cal.com"});
-  Cal("inline", { elementOrSelector:"#my-cal-inline", calLink:"mario-salcido-uou2w0/cita", layout:"month_view", config:{ theme:"auto" } });
-  Cal("ui", { theme:"auto", styles:{ branding:{ brandColor:"#161615" } }, hideEventTypeDetails:false });
+  function siteTheme(){ var t=document.documentElement.getAttribute('data-theme'); if(t==='dark'||t==='light') return t; return (window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'; }
+  Cal("inline", { elementOrSelector:"#my-cal-inline", calLink:"mario-salcido-uou2w0/cita", layout:"month_view", config:{ theme: siteTheme() } });
+  function applyCalUi(){ var t=siteTheme(); Cal("ui", { theme:t, hideEventTypeDetails:true, styles:{ branding:{ brandColor: t==='dark' ? '#E7E5DF' : '#161615' } } }); }
+  applyCalUi();
+  try { new MutationObserver(applyCalUi).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] }); } catch(e){}
 </script>
 
 
