@@ -16,7 +16,7 @@
     --bg:#FAFAF8; --surface:#FFFFFF; --surface-2:#F5F4EF;
     --fg:#161615; --muted:#6B6B63; --faint:#9B9B92;
     --line:#E6E4DD; --btn:#161615; --btn-ink:#FBFBF8; --star:#C19A2E; --wa:#25D366;
-    --shadow:0 20px 48px -30px rgba(22,22,18,.30);
+    --shadow:0 24px 60px -36px rgba(22,22,18,.34);
     --r-lg:24px; --r-md:14px;
     --sans:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
     --serif:"Fraunces",Georgia,"Times New Roman",serif;
@@ -26,64 +26,82 @@
       --bg:#0E0E0C; --surface:#1A1A17; --surface-2:#211F1B;
       --fg:#F1F0EA; --muted:#A6A59C; --faint:#76746B; --line:#2A2824;
       --btn:#F1F0EA; --btn-ink:#161615; --star:#E0C05C;
-      --shadow:0 22px 52px -30px rgba(0,0,0,.72); color-scheme:dark;
+      --shadow:0 26px 64px -36px rgba(0,0,0,.75); color-scheme:dark;
     }
   }
   :root[data-theme="dark"]{
     --bg:#0E0E0C; --surface:#1A1A17; --surface-2:#211F1B;
     --fg:#F1F0EA; --muted:#A6A59C; --faint:#76746B; --line:#2A2824;
     --btn:#F1F0EA; --btn-ink:#161615; --star:#E0C05C;
-    --shadow:0 22px 52px -30px rgba(0,0,0,.72); color-scheme:dark;
+    --shadow:0 26px 64px -36px rgba(0,0,0,.75); color-scheme:dark;
   }
   *{box-sizing:border-box}
-  body{margin:0; background:var(--bg); color:var(--fg); font-family:var(--sans); -webkit-font-smoothing:antialiased; line-height:1.6}
-  h1{font-family:var(--serif); font-weight:500; letter-spacing:-.02em; line-height:1.05; margin:0}
+  body{margin:0; background:var(--bg); color:var(--fg); font-family:var(--sans); -webkit-font-smoothing:antialiased; line-height:1.6;
+    background-image:radial-gradient(900px 480px at 92% -5%, color-mix(in srgb,var(--fg) 5%,transparent), transparent 60%)}
+  h1,h2{font-family:var(--serif); font-weight:500; letter-spacing:-.025em; line-height:1.03; margin:0}
   a{color:inherit}
-  .wrap{max-width:1000px; margin:0 auto; padding-inline:clamp(16px,4vw,32px)}
+  .wrap{max-width:1140px; margin:0 auto; padding-inline:clamp(16px,4vw,40px)}
 
-  header{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 85%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  /* Topbar */
+  header{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 86%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
   .hd{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:12px}
   .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--fg)}
-  .mono{width:40px; height:40px; border-radius:11px; background:var(--btn); color:var(--btn-ink); display:grid; place-items:center}
-  .mono svg{width:24px; height:24px; stroke:currentColor}
-  .brand b{font-family:var(--serif); font-weight:600; font-size:1.08rem; display:block; line-height:1}
-  .brand span{font-size:.66rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted)}
+  .mono{width:42px; height:42px; flex:none; border-radius:12px; background:var(--btn); color:var(--btn-ink); display:grid; place-items:center}
+  .mono svg{width:25px; height:25px; stroke:currentColor}
+  .brand-txt b{font-family:var(--serif); font-weight:600; font-size:1.1rem; display:block; line-height:1}
+  .brand-txt span{font-size:.66rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted)}
   .hd-right{display:flex; align-items:center; gap:10px}
-  .link-site{color:var(--muted); text-decoration:none; font-weight:600; font-size:.88rem; padding:8px 12px; border-radius:999px; white-space:nowrap}
-  .link-site:hover{background:var(--surface-2); color:var(--fg)}
-  .themer{width:40px; height:40px; flex:none; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--fg); display:grid; place-items:center; cursor:pointer}
+  .link-site{color:var(--muted); text-decoration:none; font-weight:600; font-size:.88rem; padding:8px 14px; border-radius:999px; white-space:nowrap; border:1px solid var(--line)}
+  .link-site:hover{border-color:var(--fg); color:var(--fg)}
+  .themer{width:42px; height:42px; flex:none; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--fg); display:grid; place-items:center; cursor:pointer}
   .themer:hover{border-color:var(--fg)}
   .themer svg{width:18px; height:18px}
 
-  main{padding-block:clamp(28px,5vw,52px)}
-  .intro{text-align:center; max-width:640px; margin:0 auto 24px}
-  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:.74rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:14px}
-  .eyebrow::before,.eyebrow::after{content:""; width:20px; height:1px; background:var(--fg); opacity:.4}
-  h1{font-size:clamp(2.1rem,6vw,3.2rem)}
-  .intro p{color:var(--muted); font-size:1.05rem; margin:14px 0 0}
+  main{padding-block:clamp(30px,5vw,64px)}
+  .layout{display:grid; grid-template-columns:0.82fr 1.18fr; gap:clamp(28px,4.5vw,60px); align-items:start}
 
-  .feats{display:flex; flex-wrap:wrap; justify-content:center; gap:12px 26px; margin:0 auto 24px; max-width:720px}
-  .feats span{display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:.9rem; font-weight:600}
-  .feats svg{width:18px; height:18px; color:var(--fg); flex:none}
+  .aside{position:sticky; top:96px}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:.74rem; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:16px}
+  .eyebrow::before{content:""; width:22px; height:1px; background:var(--fg); opacity:.45}
+  .aside h1{font-size:clamp(2.4rem,4.6vw,3.4rem)}
+  .aside .lead{color:var(--muted); font-size:1.08rem; margin-top:16px; max-width:40ch}
+  .trust{list-style:none; margin:28px 0 0; padding:26px 0 0; border-top:1px solid var(--line); display:grid; gap:16px}
+  .trust li{display:flex; align-items:center; gap:13px; font-weight:600}
+  .trust .tic{width:34px; height:34px; flex:none; border-radius:10px; background:var(--surface-2); display:grid; place-items:center; color:var(--fg)}
+  .trust .tic.gold{color:var(--star)}
+  .trust .tic svg{width:19px; height:19px}
+  .trust small{display:block; font-weight:500; color:var(--muted); font-size:.84rem}
 
-  .cal-embed{width:100%; min-height:640px; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
-  .cal-fallback{text-align:center; margin-top:14px; color:var(--muted); font-size:.9rem}
-  .cal-fallback a{color:var(--fg); text-decoration:underline; text-underline-offset:2px}
+  .book-main{min-width:0}
 
-  .contact{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; margin-top:30px}
-  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; border:none; cursor:pointer; font-family:var(--sans); font-weight:700; font-size:.98rem; padding:13px 22px; border-radius:999px; text-decoration:none; transition:transform .2s,opacity .2s,border-color .2s}
+  /* Barra de contacto */
+  .contact-bar{margin-top:clamp(30px,4vw,48px); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--surface); padding:22px clamp(18px,3vw,28px); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:18px; box-shadow:var(--shadow)}
+  .cb-info{display:flex; flex-wrap:wrap; gap:18px 28px}
+  .cb-item{display:flex; align-items:flex-start; gap:11px; font-size:.92rem; max-width:34ch}
+  .cb-item svg{width:20px; height:20px; color:var(--fg); flex:none; margin-top:2px}
+  .cb-item b{display:block; font-weight:600}
+  .cb-item span{color:var(--muted)}
+  .cb-actions{display:flex; gap:10px; flex-wrap:wrap}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; border:none; cursor:pointer; font-family:var(--sans); font-weight:700; font-size:.95rem; padding:12px 20px; border-radius:999px; text-decoration:none; transition:transform .2s,opacity .2s,border-color .2s; white-space:nowrap}
   .btn-wa{background:var(--wa); color:#fff}
   .btn-wa:hover{transform:translateY(-2px); opacity:.94}
   .btn-ghost{background:transparent; color:var(--fg); border:1px solid var(--line)}
   .btn-ghost:hover{border-color:var(--fg)}
-  .btn svg{width:19px; height:19px}
-  .meta{text-align:center; color:var(--muted); font-size:.9rem; margin-top:18px; line-height:1.6}
-  .meta b{color:var(--fg); font-weight:600}
-  .meta .sep{color:var(--faint); margin-inline:8px}
+  .btn svg{width:18px; height:18px}
 
-  footer{border-top:1px solid var(--line); margin-top:40px; padding-block:26px; text-align:center; color:var(--faint); font-size:.82rem}
+  footer{border-top:1px solid var(--line); margin-top:36px; padding-block:24px; text-align:center; color:var(--faint); font-size:.82rem}
   :focus-visible{outline:2px solid var(--fg); outline-offset:3px}
-  @media(max-width:560px){ .link-site{display:none} .contact{flex-direction:column} .contact .btn{width:100%} }
+
+  @media(max-width:900px){
+    .layout{grid-template-columns:1fr; gap:26px}
+    .aside{position:static}
+    .aside .lead{max-width:none}
+  }
+  @media(max-width:560px){
+    .brand-txt,.link-site{display:none}   /* en cel: solo el logo */
+    .contact-bar{flex-direction:column; align-items:stretch}
+    .cb-actions .btn{flex:1}
+  }
 </style>
 </head>
 <body>
@@ -92,7 +110,7 @@
   <div class="wrap hd">
     <a href="/" class="brand" aria-label="Dr. Carlos Benavides — inicio">
       <span class="mono" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5c0-2.2 1.7-3.9 3.9-3.9 1.8 0 2.6 1.1 4.3 1.1s2.5-1.1 4.3-1.1 2.6 1.1 4.3 1.1 2.5-1.1 4.3-1.1c2.2 0 3.9 1.7 3.9 3.9 0 5.6-4.6 13.2-8.2 13.2-1.8 0-2.2-2.2-4.3-2.2s-2.5 2.2-4.3 2.2C9.6 25.7 5 18.1 5 12.5z"/><path d="M11 13.8v3M16 13.3v4M21 13.8v3"/></svg></span>
-      <span><b>Dr. Carlos Benavides</b><span>Odontología</span></span>
+      <span class="brand-txt"><b>Dr. Carlos Benavides</b><span>Odontología</span></span>
     </a>
     <div class="hd-right">
       <a class="link-site" href="/">← Conoce al doctor</a>
@@ -106,38 +124,40 @@
 
 <main>
   <div class="wrap">
-    <div class="intro">
-      <span class="eyebrow">Agenda en línea</span>
-      <h1>Agenda tu cita</h1>
-      <p>Elige el día y la hora que mejor te acomoden. Se confirma al instante — sin llamadas ni esperas.</p>
+    <div class="layout">
+      <aside class="aside">
+        <span class="eyebrow">Agenda en línea</span>
+        <h1>Agenda tu cita en Zapopan</h1>
+        <p class="lead">Elige el día y la hora que mejor te acomoden. Se confirma al instante — sin llamadas ni esperas.</p>
+        <ul class="trust">
+          <li><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg></span><div>Confirmación inmediata<small>reservas en tiempo real</small></div></li>
+          <li><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div>Sin llamadas ni esperas<small>en menos de un minuto</small></div></li>
+          <li><span class="tic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C7 17 3 13 3 8.5A4.5 4.5 0 0112 6a4.5 4.5 0 019 2.5C21 13 17 17 12 21z"/></svg></span><div>Atención sin dolor<small>trato cercano y tranquilo</small></div></li>
+          <li><span class="tic gold"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.6 6 6.4.5-4.9 4.2 1.5 6.3L12 16.9 6.4 19l1.5-6.3L3 8.5 9.4 8z"/></svg></span><div>5.0 en Google<small>pacientes que nos recomiendan</small></div></li>
+        </ul>
+      </aside>
+
+      <div class="book-main">
+        <div id="cita-app"></div>
+      </div>
     </div>
 
-    <div class="feats">
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Confirmación inmediata</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Sin llamadas ni esperas</span>
-      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Recordatorio por correo</span>
+    <div class="contact-bar">
+      <div class="cb-info">
+        <div class="cb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 1114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>Odontología Integral San Miguel</b>Calle Santa Martha 68, Col. San José del Bajío II, Zapopan</span></div>
+        <div class="cb-item"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span><b>Horario</b>Lun a Jue 10:00–12:00 · Vie 9:00–17:00</span></div>
+      </div>
+      <div class="cb-actions">
+        <a class="btn btn-wa" href="https://wa.me/523310233973" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.8.8-.9 1.9-.4 3.1a9 9 0 004.3 4c1.5.6 2.6.5 3.3.3.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1z"/></svg>WhatsApp</a>
+        <a class="btn btn-ghost" href="https://maps.app.goo.gl/nnS5SaxMZKDLVTF28" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 1114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Cómo llegar</a>
+      </div>
     </div>
-
-    <div id="cita-app"></div>
-
-    <div class="contact">
-      <a class="btn btn-wa" href="https://wa.me/523310233973" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.8.8-.9 1.9-.4 3.1a9 9 0 004.3 4c1.5.6 2.6.5 3.3.3.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1z"/></svg>
-        ¿Dudas? Escríbeme por WhatsApp
-      </a>
-      <a class="btn btn-ghost" href="https://maps.app.goo.gl/nnS5SaxMZKDLVTF28" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 1114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-        Cómo llegar
-      </a>
-    </div>
-    <p class="meta"><b>Odontología Integral San Miguel</b> · Calle Santa Martha 68, Col. San José del Bajío II, Zapopan<span class="sep">·</span>Lun a Jue 10:00–12:00 · Vie 9:00–17:00</p>
   </div>
 </main>
 
 <footer>© 2026 Dr. Carlos Benavides · Odontología · Zapopan, Jalisco</footer>
 
 <script>
-  // Tema día/noche (comparte preferencia con el sitio principal)
   (function(){
     var btn=document.getElementById('themer'), root=document.documentElement;
     var moon=btn.querySelector('.ic-moon'), sun=btn.querySelector('.ic-sun');
