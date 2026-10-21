@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Agenda tu cita · Dr. Benavides</title>
+<meta name="description" content="Agenda tu cita con el Dr. Carlos Benavides en Zapopan. Elige día y hora en segundos.">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#FAFAF8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23161615'/%3E%3Cpath d='M5 12.5c0-2.2 1.7-3.9 3.9-3.9 1.8 0 2.6 1.1 4.3 1.1s2.5-1.1 4.3-1.1 2.6 1.1 4.3 1.1 2.5-1.1 4.3-1.1c2.2 0 3.9 1.7 3.9 3.9 0 5.6-4.6 13.2-8.2 13.2-1.8 0-2.2-2.2-4.3-2.2s-2.5 2.2-4.3 2.2C9.6 25.7 5 18.1 5 12.5z' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Hanken+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAFAF8; --surface:#FFFFFF; --surface-2:#F5F4EF;
+    --fg:#161615; --muted:#6B6B63; --faint:#9B9B92;
+    --line:#E6E4DD; --btn:#161615; --btn-ink:#FBFBF8; --star:#C19A2E; --wa:#25D366;
+    --shadow:0 20px 48px -30px rgba(22,22,18,.30);
+    --r-lg:24px; --r-md:14px;
+    --sans:"Hanken Grotesk","Segoe UI",system-ui,-apple-system,sans-serif;
+    --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#0E0E0C; --surface:#1A1A17; --surface-2:#211F1B;
+      --fg:#F1F0EA; --muted:#A6A59C; --faint:#76746B; --line:#2A2824;
+      --btn:#F1F0EA; --btn-ink:#161615; --star:#E0C05C;
+      --shadow:0 22px 52px -30px rgba(0,0,0,.72); color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#0E0E0C; --surface:#1A1A17; --surface-2:#211F1B;
+    --fg:#F1F0EA; --muted:#A6A59C; --faint:#76746B; --line:#2A2824;
+    --btn:#F1F0EA; --btn-ink:#161615; --star:#E0C05C;
+    --shadow:0 22px 52px -30px rgba(0,0,0,.72); color-scheme:dark;
+  }
+  *{box-sizing:border-box}
+  body{margin:0; background:var(--bg); color:var(--fg); font-family:var(--sans); -webkit-font-smoothing:antialiased; line-height:1.6}
+  h1{font-family:var(--serif); font-weight:500; letter-spacing:-.02em; line-height:1.05; margin:0}
+  a{color:inherit}
+  .wrap{max-width:1000px; margin:0 auto; padding-inline:clamp(16px,4vw,32px)}
+
+  header{position:sticky; top:0; z-index:10; background:color-mix(in srgb,var(--bg) 85%,transparent); backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+  .hd{display:flex; align-items:center; justify-content:space-between; gap:12px; padding-block:12px}
+  .brand{display:flex; align-items:center; gap:11px; text-decoration:none; color:var(--fg)}
+  .mono{width:40px; height:40px; border-radius:11px; background:var(--btn); color:var(--btn-ink); display:grid; place-items:center}
+  .mono svg{width:24px; height:24px; stroke:currentColor}
+  .brand b{font-family:var(--serif); font-weight:600; font-size:1.08rem; display:block; line-height:1}
+  .brand span{font-size:.66rem; letter-spacing:.22em; text-transform:uppercase; color:var(--muted)}
+  .hd-right{display:flex; align-items:center; gap:10px}
+  .link-site{color:var(--muted); text-decoration:none; font-weight:600; font-size:.88rem; padding:8px 12px; border-radius:999px; white-space:nowrap}
+  .link-site:hover{background:var(--surface-2); color:var(--fg)}
+  .themer{width:40px; height:40px; flex:none; border-radius:999px; border:1px solid var(--line); background:var(--surface); color:var(--fg); display:grid; place-items:center; cursor:pointer}
+  .themer:hover{border-color:var(--fg)}
+  .themer svg{width:18px; height:18px}
+
+  main{padding-block:clamp(28px,5vw,52px)}
+  .intro{text-align:center; max-width:640px; margin:0 auto 24px}
+  .eyebrow{display:inline-flex; align-items:center; gap:10px; font-size:.74rem; font-weight:600; letter-spacing:.2em; text-transform:uppercase; color:var(--muted); margin-bottom:14px}
+  .eyebrow::before,.eyebrow::after{content:""; width:20px; height:1px; background:var(--fg); opacity:.4}
+  h1{font-size:clamp(2.1rem,6vw,3.2rem)}
+  .intro p{color:var(--muted); font-size:1.05rem; margin:14px 0 0}
+
+  .feats{display:flex; flex-wrap:wrap; justify-content:center; gap:12px 26px; margin:0 auto 24px; max-width:720px}
+  .feats span{display:inline-flex; align-items:center; gap:8px; color:var(--muted); font-size:.9rem; font-weight:600}
+  .feats svg{width:18px; height:18px; color:var(--fg); flex:none}
+
+  .cal-embed{width:100%; min-height:640px; border:1px solid var(--line); border-radius:var(--r-lg); overflow:hidden; background:var(--surface); box-shadow:var(--shadow)}
+  .cal-fallback{text-align:center; margin-top:14px; color:var(--muted); font-size:.9rem}
+  .cal-fallback a{color:var(--fg); text-decoration:underline; text-underline-offset:2px}
+
+  .contact{display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:14px; margin-top:30px}
+  .btn{display:inline-flex; align-items:center; justify-content:center; gap:9px; border:none; cursor:pointer; font-family:var(--sans); font-weight:700; font-size:.98rem; padding:13px 22px; border-radius:999px; text-decoration:none; transition:transform .2s,opacity .2s,border-color .2s}
+  .btn-wa{background:var(--wa); color:#fff}
+  .btn-wa:hover{transform:translateY(-2px); opacity:.94}
+  .btn-ghost{background:transparent; color:var(--fg); border:1px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--fg)}
+  .btn svg{width:19px; height:19px}
+  .meta{text-align:center; color:var(--muted); font-size:.9rem; margin-top:18px; line-height:1.6}
+  .meta b{color:var(--fg); font-weight:600}
+  .meta .sep{color:var(--faint); margin-inline:8px}
+
+  footer{border-top:1px solid var(--line); margin-top:40px; padding-block:26px; text-align:center; color:var(--faint); font-size:.82rem}
+  :focus-visible{outline:2px solid var(--fg); outline-offset:3px}
+  @media(max-width:560px){ .link-site{display:none} .contact{flex-direction:column} .contact .btn{width:100%} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a href="/" class="brand" aria-label="Dr. Carlos Benavides — inicio">
+      <span class="mono" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5c0-2.2 1.7-3.9 3.9-3.9 1.8 0 2.6 1.1 4.3 1.1s2.5-1.1 4.3-1.1 2.6 1.1 4.3 1.1 2.5-1.1 4.3-1.1c2.2 0 3.9 1.7 3.9 3.9 0 5.6-4.6 13.2-8.2 13.2-1.8 0-2.2-2.2-4.3-2.2s-2.5 2.2-4.3 2.2C9.6 25.7 5 18.1 5 12.5z"/><path d="M11 13.8v3M16 13.3v4M21 13.8v3"/></svg></span>
+      <span><b>Dr. Carlos Benavides</b><span>Odontología</span></span>
+    </a>
+    <div class="hd-right">
+      <a class="link-site" href="/">← Conoce al doctor</a>
+      <button class="themer" id="themer" type="button" aria-label="Cambiar entre modo claro y oscuro">
+        <svg class="ic-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3 7 7 0 0021 12.8z"/></svg>
+        <svg class="ic-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4 12H2M22 12h-2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="intro">
+      <span class="eyebrow">Agenda en línea</span>
+      <h1>Agenda tu cita</h1>
+      <p>Elige el día y la hora que mejor te acomoden. Se confirma al instante — sin llamadas ni esperas.</p>
+    </div>
+
+    <div class="feats">
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg>Confirmación inmediata</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Sin llamadas ni esperas</span>
+      <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>Recordatorio por correo</span>
+    </div>
+
+    <div id="my-cal-inline" class="cal-embed"></div>
+    <p class="cal-fallback">¿No ves el calendario? <a href="https://cal.com/mario-salcido-uou2w0/cita" target="_blank" rel="noopener">Ábrelo en una pestaña nueva →</a></p>
+
+    <div class="contact">
+      <a class="btn btn-wa" href="https://wa.me/523310233973" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 00-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1012 2zm0 18a8 8 0 01-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1112 20zm4.4-6c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.5 6.5 0 01-3.2-2.8c-.1-.2 0-.4.1-.5l.4-.5c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.8.8-.9 1.9-.4 3.1a9 9 0 004.3 4c1.5.6 2.6.5 3.3.3.5-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1z"/></svg>
+        ¿Dudas? Escríbeme por WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="https://maps.app.goo.gl/nnS5SaxMZKDLVTF28" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-5.2-7-11a7 7 0 1114 0c0 5.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Cómo llegar
+      </a>
+    </div>
+    <p class="meta"><b>Odontología Integral San Miguel</b> · Calle Santa Martha 68, Col. San José del Bajío II, Zapopan<span class="sep">·</span>Lun a Jue 10:00–12:00 · Vie 9:00–17:00</p>
+  </div>
+</main>
+
+<footer>© 2026 Dr. Carlos Benavides · Odontología · Zapopan, Jalisco</footer>
+
+<script>
+  // Tema día/noche (comparte preferencia con el sitio principal)
+  (function(){
+    var btn=document.getElementById('themer'), root=document.documentElement;
+    var moon=btn.querySelector('.ic-moon'), sun=btn.querySelector('.ic-sun');
+    function sysDark(){ return window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches; }
+    var saved; try{ saved=localStorage.getItem('cb-theme'); }catch(e){}
+    if(saved==='dark'||saved==='light') root.setAttribute('data-theme',saved);
+    function cur(){ return root.getAttribute('data-theme') || (sysDark()?'dark':'light'); }
+    function sync(){ var d=cur()==='dark'; moon.hidden=d; sun.hidden=!d; }
+    sync();
+    btn.addEventListener('click', function(){
+      var next=cur()==='dark'?'light':'dark';
+      root.setAttribute('data-theme', next);
+      try{ localStorage.setItem('cb-theme', next); }catch(e){}
+      sync();
+    });
+  })();
+
+  // Cal.com embed (sigue el tema del sitio)
+  (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
+  Cal("init", {origin:"https://cal.com"});
+  function siteTheme(){ var t=document.documentElement.getAttribute('data-theme'); if(t==='dark'||t==='light') return t; return (window.matchMedia && window.matchMedia('(prefers-color-scheme:dark)').matches)?'dark':'light'; }
+  Cal("inline", { elementOrSelector:"#my-cal-inline", calLink:"mario-salcido-uou2w0/cita", layout:"month_view", config:{ theme: siteTheme() } });
+  function applyCalUi(){ var t=siteTheme(); Cal("ui", { theme:t, hideEventTypeDetails:true, styles:{ branding:{ brandColor: t==='dark' ? '#E7E5DF' : '#161615' } } }); }
+  applyCalUi();
+  try { new MutationObserver(applyCalUi).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] }); } catch(e){}
+</script>
+</body>
+</html>
