@@ -238,7 +238,7 @@
           body: JSON.stringify({ date:iso(state.date), time:state.slot, name:nombre, phone:tel, reason:state.reason, nota:nota }) });
         if (r.status === 409) { note.textContent = 'Esa hora se acaba de ocupar. Elige otra, por favor.'; btn.disabled=false; await loadWeek(); return; }
         if (!r.ok) throw new Error('post');
-        showDone('¡Cita agendada!', 'Gracias, '+primer+'. Te esperamos el '+fechaTxt+'. Te llegará una confirmación.',
+        showDone('¡Cita agendada!', 'Gracias, '+primer+'. Tu cita quedó registrada para el '+fechaTxt+'. ¡Te esperamos!',
           '<a class="cb-ghost" href="'+cal+'" target="_blank" rel="noopener" style="margin-bottom:10px">Agregar a mi calendario</a>');
         return;
       } catch(e){ /* cae a WhatsApp */ }
