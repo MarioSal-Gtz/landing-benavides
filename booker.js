@@ -103,9 +103,9 @@
       '<div class="cb-step" data-st="3"><div class="cb-h"><span class="cb-n">3</span>¿Qué te trae?</div><div class="cb-reasons"></div></div>' +
       '<div class="cb-step" data-st="4"><div class="cb-h"><span class="cb-n">4</span>Tus datos</div>' +
         '<div class="cb-fields">' +
-          '<div class="cb-field"><label>Nombre</label><input data-name type="text" placeholder="Tu nombre" autocomplete="name"></div>' +
-          '<div class="cb-field"><label>Teléfono / WhatsApp</label><input data-phone type="tel" placeholder="33 1234 5678" autocomplete="tel"></div>' +
-          '<div class="cb-field full"><label>Nota para el doctor (opcional)</label><input data-nota type="text" placeholder="Ej. me sangra una encía, vengo de parte de…"></div>' +
+          '<div class="cb-field"><label for="cb-name">Nombre</label><input id="cb-name" data-name type="text" placeholder="Tu nombre" autocomplete="name"></div>' +
+          '<div class="cb-field"><label for="cb-phone">Teléfono / WhatsApp</label><input id="cb-phone" data-phone type="tel" placeholder="33 1234 5678" autocomplete="tel"></div>' +
+          '<div class="cb-field full"><label for="cb-nota">Nota para el doctor (opcional)</label><input id="cb-nota" data-nota type="text" placeholder="Ej. me sangra una encía, vengo de parte de…"></div>' +
         '</div></div>' +
       '<button class="cb-cta" data-confirm disabled>Confirmar cita</button>' +
       '<div class="cb-note" data-note>Completa los 4 pasos para confirmar.</div>' +
